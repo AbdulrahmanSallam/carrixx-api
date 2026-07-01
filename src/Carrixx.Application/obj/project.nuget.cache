@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "FVApoiTxxRo=",
+  "success": true,
+  "projectFilePath": "d:\\Me\\Projects\\Fullstack\\Carrixx\\src\\Carrixx.Application\\Carrixx.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\abdul\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\10.0.9\\microsoft.extensions.dependencyinjection.10.0.9.nupkg.sha512",
+    "C:\\Users\\abdul\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.9\\microsoft.extensions.dependencyinjection.abstractions.10.0.9.nupkg.sha512"
+  ],
+  "logs": []
+}
