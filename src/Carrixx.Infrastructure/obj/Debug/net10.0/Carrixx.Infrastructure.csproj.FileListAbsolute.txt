@@ -10,3 +10,8 @@ D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Infrastructure\obj\Debug\net10.0\Ca
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Infrastructure\obj\Debug\net10.0\refint\Carrixx.Infrastructure.dll
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Infrastructure\obj\Debug\net10.0\Carrixx.Infrastructure.pdb
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Infrastructure\obj\Debug\net10.0\ref\Carrixx.Infrastructure.dll
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Infrastructure\bin\Debug\net10.0\Carrixx.Application.dll
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Infrastructure\bin\Debug\net10.0\Carrixx.Domain.dll
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Infrastructure\bin\Debug\net10.0\Carrixx.Application.pdb
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Infrastructure\bin\Debug\net10.0\Carrixx.Domain.pdb
+d:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Infrastructure\obj\Debug\net10.0\Carrixx..3FB4F5B1.Up2Date

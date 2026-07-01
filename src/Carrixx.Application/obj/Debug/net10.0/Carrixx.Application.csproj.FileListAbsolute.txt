@@ -1,8 +1,6 @@
 d:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\bin\Debug\net10.0\Carrixx.Application.deps.json
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\bin\Debug\net10.0\Carrixx.Application.dll
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\bin\Debug\net10.0\Carrixx.Application.pdb
-D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\bin\Debug\net10.0\Carrixx.Infrastructure.dll
-D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\bin\Debug\net10.0\Carrixx.Infrastructure.pdb
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\obj\Debug\net10.0\Carrixx.Application.csproj.AssemblyReference.cache
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\obj\Debug\net10.0\Carrixx.Application.GeneratedMSBuildEditorConfig.editorconfig
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\obj\Debug\net10.0\Carrixx.Application.AssemblyInfoInputs.cache
@@ -13,3 +11,5 @@ D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\obj\Debug\net10.0\Carri
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\obj\Debug\net10.0\refint\Carrixx.Application.dll
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\obj\Debug\net10.0\Carrixx.Application.pdb
 d:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\obj\Debug\net10.0\ref\Carrixx.Application.dll
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\bin\Debug\net10.0\Carrixx.Domain.dll
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Application\bin\Debug\net10.0\Carrixx.Domain.pdb

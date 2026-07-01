@@ -2,7 +2,13 @@
   <Folder Name="/src/">
     <Project Path="src/Carrixx.Api/Carrixx.Api.csproj" />
     <Project Path="src/Carrixx.Application/Carrixx.Application.csproj" />
+    <Project Path="src/Carrixx.Contracts/Carrixx.Contracts.csproj" />
     <Project Path="src/Carrixx.Domain/Carrixx.Domain.csproj" />
     <Project Path="src/Carrixx.Infrastructure/Carrixx.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Carrixx.Api.Tests/Carrixx.Api.Tests.csproj" />
+    <Project Path="tests/Carrixx.Application.Tests/Carrixx.Application.Tests.csproj" />
+    <Project Path="tests/Carrixx.Domain.Tests/Carrixx.Domain.Tests.csproj" />
   </Folder>
 </Solution>

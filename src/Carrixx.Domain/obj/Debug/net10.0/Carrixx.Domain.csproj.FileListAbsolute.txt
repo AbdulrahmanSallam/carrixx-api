@@ -1,0 +1,12 @@
+d:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Domain\bin\Debug\net10.0\Carrixx.Domain.deps.json
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Domain\bin\Debug\net10.0\Carrixx.Domain.dll
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Domain\bin\Debug\net10.0\Carrixx.Domain.pdb
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Domain\obj\Debug\net10.0\Carrixx.Domain.csproj.AssemblyReference.cache
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Domain\obj\Debug\net10.0\Carrixx.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Domain\obj\Debug\net10.0\Carrixx.Domain.AssemblyInfoInputs.cache
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Domain\obj\Debug\net10.0\Carrixx.Domain.AssemblyInfo.cs
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Domain\obj\Debug\net10.0\Carrixx.Domain.csproj.CoreCompileInputs.cache
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Domain\obj\Debug\net10.0\Carrixx.Domain.dll
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Domain\obj\Debug\net10.0\refint\Carrixx.Domain.dll
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Domain\obj\Debug\net10.0\Carrixx.Domain.pdb
+d:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Domain\obj\Debug\net10.0\ref\Carrixx.Domain.dll

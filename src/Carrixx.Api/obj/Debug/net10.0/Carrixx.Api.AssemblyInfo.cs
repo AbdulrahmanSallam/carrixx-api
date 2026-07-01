@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Carrixx.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9b2ab690036d8af65c9ceb98611d4fed4ed27191")]
 [assembly: System.Reflection.AssemblyProductAttribute("Carrixx.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Carrixx.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
