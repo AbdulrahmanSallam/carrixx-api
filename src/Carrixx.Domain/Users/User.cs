@@ -1,25 +1,29 @@
 using Carrixx.Domain.Common;
 using Carrixx.Domain.Inquiries;
 using Carrixx.Domain.Sales;
-using Carrixx.Domain.Users;
 using Carrixx.Domain.Users.Events;
 using ErrorOr;
+using Microsoft.AspNetCore.Identity;
 using Throw;
 
 namespace Carrixx.Domain.Users;
 
-public sealed class User : Entity
+public sealed class User : IdentityUser<Guid>
 {
-    public string FirstName { get; private set; }
-    public string LastName { get; private set; }
-    public string Email { get; private set; }
-    public string PasswordHash { get; private set; }
-    public UserRole Role { get; private set; }
+    public string FirstName { get; private set; } = null!;
+    public string LastName { get; private set; } = null!;
+    public UserRole Role { get; private set; } = null!;
     public bool IsActive { get; private set; }
     public DateTime? LastLoginAt { get; private set; }
     public string? RefreshToken { get; private set; }
     public DateTime? RefreshTokenExpiryTime { get; private set; }
     public string? ProfilePictureUrl { get; private set; }
+    public DateTime CreatedAt { get; private set; }
+    public DateTime? UpdatedAt { get; private set; }
+
+    // Change from IDomainEvent to DomainEvent (the abstract class)
+    private readonly List<DomainEvent> _domainEvents = new();
+    public IReadOnlyCollection<DomainEvent> DomainEvents => _domainEvents.AsReadOnly();
 
     private readonly List<Sale> _sales = new();
     public IReadOnlyCollection<Sale> Sales => _sales.AsReadOnly();
@@ -27,46 +31,46 @@ public sealed class User : Entity
     private readonly List<Inquiry> _inquiries = new();
     public IReadOnlyCollection<Inquiry> Inquiries => _inquiries.AsReadOnly();
 
-    private User() { }
+    private User()
+    {
+        CreatedAt = DateTime.UtcNow;
+        IsActive = true;
+    }
 
     private User(
         string firstName,
         string lastName,
         string email,
-        string passwordHash,
-        UserRole role)
+        string userName,
+        UserRole role) : this()
     {
         FirstName = firstName;
         LastName = lastName;
         Email = email;
-        PasswordHash = passwordHash;
+        UserName = userName;
         Role = role;
-        IsActive = true;
     }
 
     public static ErrorOr<User> Create(
         string firstName,
         string lastName,
         string email,
-        string passwordHash,
         UserRole role)
     {
         var errors = new List<Error>();
 
         if (string.IsNullOrWhiteSpace(firstName))
             errors.Add(Error.Validation("User.FirstName", "First name is required"));
-        if (firstName?.Length > 50)
+        if (firstName is { Length: > 50 })
             errors.Add(Error.Validation("User.FirstName", "First name cannot exceed 50 characters"));
 
         if (string.IsNullOrWhiteSpace(lastName))
             errors.Add(Error.Validation("User.LastName", "Last name is required"));
-        if (lastName?.Length > 50)
+        if (lastName is { Length: > 50 })
             errors.Add(Error.Validation("User.LastName", "Last name cannot exceed 50 characters"));
 
         if (string.IsNullOrWhiteSpace(email))
             errors.Add(Error.Validation("User.Email", "Email is required"));
-        if (string.IsNullOrWhiteSpace(passwordHash))
-            errors.Add(Error.Validation("User.PasswordHash", "Password is required"));
 
         if (errors.Any())
             return errors;
@@ -75,10 +79,10 @@ public sealed class User : Entity
             firstName.Trim(),
             lastName.Trim(),
             email.Trim().ToLowerInvariant(),
-            passwordHash,
+            email.Trim().ToLowerInvariant(),
             role);
 
-        user.AddDomainEvent(new UserCreatedEvent(user.Id, user.Email, user.FullName, role.Name));
+        user.AddDomainEvent(new UserCreatedEvent(user.Id, user.Email!, user.FullName, role.Name));
 
         return user;
     }
@@ -87,24 +91,22 @@ public sealed class User : Entity
         string firstName,
         string lastName,
         string email,
-        string passwordHash,
         UserRole role)
     {
         firstName.ThrowIfNull().IfWhiteSpace();
         lastName.ThrowIfNull().IfWhiteSpace();
         email.ThrowIfNull().IfWhiteSpace();
-        passwordHash.ThrowIfNull().IfWhiteSpace();
-        firstName.Throw().IfCountGreaterThan(50);
-        lastName.Throw().IfCountGreaterThan(50);
+        firstName.Throw().IfLongerThan(50);
+        lastName.Throw().IfLongerThan(50);
 
         var user = new User(
             firstName.Trim(),
             lastName.Trim(),
             email.Trim().ToLowerInvariant(),
-            passwordHash,
+            email.Trim().ToLowerInvariant(),
             role);
 
-        user.AddDomainEvent(new UserCreatedEvent(user.Id, user.Email, user.FullName, role.Name));
+        user.AddDomainEvent(new UserCreatedEvent(user.Id, user.Email!, user.FullName, role.Name));
 
         return user;
     }
@@ -128,17 +130,7 @@ public sealed class User : Entity
             LastName = lastName.Trim();
         }
 
-        UpdateTimestamp();
-        return Result.Success;
-    }
-
-    public ErrorOr<Success> UpdatePassword(string newPasswordHash)
-    {
-        if (string.IsNullOrWhiteSpace(newPasswordHash))
-            return Error.Validation("User.Password", "Password cannot be empty");
-
-        PasswordHash = newPasswordHash;
-        UpdateTimestamp();
+        UpdatedAt = DateTime.UtcNow;
         return Result.Success;
     }
 
@@ -148,14 +140,14 @@ public sealed class User : Entity
             return Error.Validation("User.Role", "User already has this role");
 
         Role = newRole;
-        UpdateTimestamp();
+        UpdatedAt = DateTime.UtcNow;
         return Result.Success;
     }
 
     public void RecordLogin()
     {
         LastLoginAt = DateTime.UtcNow;
-        AddDomainEvent(new UserLoggedInEvent(Id, Email));
+        AddDomainEvent(new UserLoggedInEvent(Id, Email!));
     }
 
     public ErrorOr<Success> SetRefreshToken(string refreshToken, DateTime expiryTime)
@@ -183,8 +175,8 @@ public sealed class User : Entity
 
         IsActive = false;
         RevokeRefreshToken();
-        UpdateTimestamp();
-        AddDomainEvent(new UserDeactivatedEvent(Id, Email, deactivatedByUserId));
+        UpdatedAt = DateTime.UtcNow;
+        AddDomainEvent(new UserDeactivatedEvent(Id, Email!, deactivatedByUserId));
         return Result.Success;
     }
 
@@ -194,7 +186,7 @@ public sealed class User : Entity
             return Error.Conflict("User.AlreadyActive", "User is already active");
 
         IsActive = true;
-        UpdateTimestamp();
+        UpdatedAt = DateTime.UtcNow;
         return Result.Success;
     }
 
@@ -202,8 +194,23 @@ public sealed class User : Entity
     {
         pictureUrl.ThrowIfNull().IfWhiteSpace();
         ProfilePictureUrl = pictureUrl.Trim();
-        UpdateTimestamp();
+        UpdatedAt = DateTime.UtcNow;
     }
 
     public string FullName => $"{FirstName} {LastName}";
+
+    private void AddDomainEvent(DomainEvent domainEvent)
+    {
+        _domainEvents.Add(domainEvent);
+    }
+
+    public void RemoveDomainEvent(DomainEvent domainEvent)
+    {
+        _domainEvents.Remove(domainEvent);
+    }
+
+    public void ClearDomainEvents()
+    {
+        _domainEvents.Clear();
+    }
 }

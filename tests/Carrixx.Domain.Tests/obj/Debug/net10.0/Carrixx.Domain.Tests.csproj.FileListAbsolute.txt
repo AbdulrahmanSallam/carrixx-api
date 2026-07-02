@@ -2,8 +2,8 @@ D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\bin\Debug\net10.0\te
 D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\bin\Debug\net10.0\xunit.abstractions.dll
 D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\bin\Debug\net10.0\testhost.exe
 D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\bin\Debug\net10.0\xunit.runner.visualstudio.testadapter.dll
-d:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\bin\Debug\net10.0\Carrixx.Domain.Tests.deps.json
-d:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\bin\Debug\net10.0\Carrixx.Domain.Tests.runtimeconfig.json
+D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\bin\Debug\net10.0\Carrixx.Domain.Tests.deps.json
+D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\bin\Debug\net10.0\Carrixx.Domain.Tests.runtimeconfig.json
 D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\bin\Debug\net10.0\Carrixx.Domain.Tests.dll
 D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\bin\Debug\net10.0\Carrixx.Domain.Tests.pdb
 D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\bin\Debug\net10.0\Microsoft.VisualStudio.CodeCoverage.Shim.dll
@@ -88,9 +88,9 @@ D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\obj\Debug\net10.0\Ca
 D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\obj\Debug\net10.0\Carrixx.Domain.Tests.AssemblyInfoInputs.cache
 D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\obj\Debug\net10.0\Carrixx.Domain.Tests.AssemblyInfo.cs
 D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\obj\Debug\net10.0\Carrixx.Domain.Tests.csproj.CoreCompileInputs.cache
-d:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\obj\Debug\net10.0\Carrixx..37FA2B4A.Up2Date
+D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\obj\Debug\net10.0\Carrixx..37FA2B4A.Up2Date
 D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\obj\Debug\net10.0\Carrixx.Domain.Tests.dll
 D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\obj\Debug\net10.0\refint\Carrixx.Domain.Tests.dll
 D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\obj\Debug\net10.0\Carrixx.Domain.Tests.pdb
-d:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\obj\Debug\net10.0\Carrixx.Domain.Tests.genruntimeconfig.cache
-d:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\obj\Debug\net10.0\ref\Carrixx.Domain.Tests.dll
+D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\obj\Debug\net10.0\Carrixx.Domain.Tests.genruntimeconfig.cache
+D:\Me\Projects\Fullstack\Carrixx\tests\Carrixx.Domain.Tests\obj\Debug\net10.0\ref\Carrixx.Domain.Tests.dll

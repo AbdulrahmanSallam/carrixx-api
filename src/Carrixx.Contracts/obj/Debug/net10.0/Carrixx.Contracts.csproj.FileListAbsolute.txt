@@ -1,4 +1,4 @@
-d:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Contracts\bin\Debug\net10.0\Carrixx.Contracts.deps.json
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Contracts\bin\Debug\net10.0\Carrixx.Contracts.deps.json
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Contracts\bin\Debug\net10.0\Carrixx.Contracts.dll
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Contracts\bin\Debug\net10.0\Carrixx.Contracts.pdb
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Contracts\obj\Debug\net10.0\Carrixx.Contracts.GeneratedMSBuildEditorConfig.editorconfig
@@ -8,4 +8,4 @@ D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Contracts\obj\Debug\net10.0\Carrixx
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Contracts\obj\Debug\net10.0\Carrixx.Contracts.dll
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Contracts\obj\Debug\net10.0\refint\Carrixx.Contracts.dll
 D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Contracts\obj\Debug\net10.0\Carrixx.Contracts.pdb
-d:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Contracts\obj\Debug\net10.0\ref\Carrixx.Contracts.dll
+D:\Me\Projects\Fullstack\Carrixx\src\Carrixx.Contracts\obj\Debug\net10.0\ref\Carrixx.Contracts.dll

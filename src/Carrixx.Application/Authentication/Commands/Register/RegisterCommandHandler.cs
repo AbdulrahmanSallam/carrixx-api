@@ -29,11 +29,19 @@ public sealed class RegisterCommandHandler : BaseHandler, IRequestHandler<Regist
         if (existingUser is not null)
             return Error.Conflict("Auth.UserExists", "User with this email already exists");
 
-        var userResult = User.Create(request.FirstName, request.LastName, request.Email, string.Empty, UserRole.Customer);
+        // Create user without password hash (Identity handles it)
+        var userResult = User.Create(
+            request.FirstName,
+            request.LastName,
+            request.Email,
+            UserRole.Customer);
+
         if (userResult.IsError)
             return userResult.Errors;
 
         var user = userResult.Value;
+
+        // Identity will hash the password
         var identityResult = await _userManager.CreateAsync(user, request.Password);
 
         if (!identityResult.Succeeded)

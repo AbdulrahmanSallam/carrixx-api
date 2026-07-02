@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Carrixx.Contracts")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+499901e24fcf5736d9e4479fc99c296a55571823")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0aa62e62ef10b9954a7402905d08ee96c5556cb5")]
 [assembly: System.Reflection.AssemblyProductAttribute("Carrixx.Contracts")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Carrixx.Contracts")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
