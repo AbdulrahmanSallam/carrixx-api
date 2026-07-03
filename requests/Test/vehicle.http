@@ -1,0 +1,258 @@
+@baseUrl = https://localhost:7079/api
+
+# ============================================
+# LOGIN FIRST
+# ============================================
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "abdulrahmn@gmail.com",
+    "password": "Admin@123456"
+}
+
+###
+
+# ###########################################################################
+# VEHICLE-1: Create BMW X5 M (201)
+# ###########################################################################
+# @name createVehicleBmwX5M
+POST {{baseUrl}}/vehicles
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "vin": "WBA5M2025X5M00001",
+    "brandId": "44f390a0-35b7-4302-a801-fe41e54ffd05",
+    "modelId": "9b23e0a2-b444-4849-917f-702c09d95778",
+    "year": 2025,
+    "price": 85000,
+    "currency": "USD",
+    "mileage": 0,
+    "color": "Alpine White",
+    "fuelType": "Gasoline",
+    "transmission": "Automatic",
+    "engineSize": 4400,
+    "horsepower": 617,
+    "doors": 4,
+    "seats": 5,
+    "description": "Brand new BMW X5 M Competition 2025"
+}
+
+###
+
+# ###########################################################################
+# VEHICLE-2: Create Ford Mustang (201)
+# ###########################################################################
+# @name createVehicleMustang
+POST {{baseUrl}}/vehicles
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "vin": "1FA6P8CF0K5000002",
+    "brandId": "ebf3cfd7-03c7-4169-87a5-4c8a1a044abf",
+    "modelId": "5dee1bff-ba91-43fd-aec8-9a8b7993cd51",
+    "year": 2025,
+    "price": 55000,
+    "currency": "USD",
+    "mileage": 0,
+    "color": "Race Red",
+    "fuelType": "Gasoline",
+    "transmission": "Manual",
+    "engineSize": 5000,
+    "horsepower": 480,
+    "doors": 2,
+    "seats": 4,
+    "description": "Brand new Ford Mustang GT 2025"
+}
+
+###
+
+# ###########################################################################
+# VEHICLE-3: Create Toyota RAV4 Hybrid (201)
+# ###########################################################################
+# @name createVehicleRav4
+POST {{baseUrl}}/vehicles
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "vin": "2T3P1RFV5LC000003",
+    "brandId": "de3840d5-e75d-420a-b265-2602a217d175",
+    "modelId": "fb4a057a-7d15-4d3e-885b-f87e99228855",
+    "year": 2025,
+    "price": 38000,
+    "currency": "USD",
+    "mileage": 0,
+    "color": "Blueprint",
+    "fuelType": "Hybrid",
+    "transmission": "CVT",
+    "engineSize": 2500,
+    "horsepower": 219,
+    "doors": 4,
+    "seats": 5,
+    "description": "Brand new Toyota RAV4 Hybrid 2025"
+}
+
+###
+
+# ###########################################################################
+# VEHICLE-4: Get all vehicles (200)
+# ###########################################################################
+GET {{baseUrl}}/vehicles?pageNumber=1&pageSize=10
+
+###
+
+# ###########################################################################
+# VEHICLE-5: Get BMW X5M by id (200)
+# ###########################################################################
+GET {{baseUrl}}/vehicles/{{createVehicleBmwX5M.response.body.id}}
+
+###
+
+# ###########################################################################
+# VEHICLE-6: Search by brand (BMW)
+# ###########################################################################
+GET {{baseUrl}}/vehicles/search?brandId=44f390a0-35b7-4302-a801-fe41e54ffd05
+
+###
+
+# ###########################################################################
+# VEHICLE-7: Search by price range
+# ###########################################################################
+GET {{baseUrl}}/vehicles/search?minPrice=80000&maxPrice=90000
+
+###
+
+# ###########################################################################
+# VEHICLE-8: Search by fuel type (Hybrid)
+# ###########################################################################
+GET {{baseUrl}}/vehicles/search?fuelType=Hybrid
+
+###
+
+# ###########################################################################
+# VEHICLE-9: Update BMW price (200)
+# ###########################################################################
+PUT {{baseUrl}}/vehicles/{{createVehicleBmwX5M.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "price": 83000,
+    "currency": "USD",
+    "mileage": 25,
+    "color": "Alpine White",
+    "description": "Demo BMW X5 M - Special offer"
+}
+
+###
+
+# ###########################################################################
+# VEHICLE-10: Update status to Reserved
+# ###########################################################################
+PATCH {{baseUrl}}/vehicles/{{createVehicleBmwX5M.response.body.id}}/status
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "status": "Reserved"
+}
+
+###
+
+# ###########################################################################
+# VEHICLE-11: Update status to Available
+# ###########################################################################
+PATCH {{baseUrl}}/vehicles/{{createVehicleBmwX5M.response.body.id}}/status
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "status": "Available"
+}
+
+###
+
+# ###########################################################################
+# VEHICLE-12: Toggle featured
+# ###########################################################################
+PATCH {{baseUrl}}/vehicles/{{createVehicleBmwX5M.response.body.id}}/featured
+Authorization: Bearer {{login.response.body.accessToken}}
+
+###
+
+# ###########################################################################
+# VEHICLE-13: Add image
+# ###########################################################################
+# @name addImage
+POST {{baseUrl}}/vehicles/{{createVehicleBmwX5M.response.body.id}}/images
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "imageUrl": "https://example.com/bmw-x5m-front.jpg",
+    "caption": "Front View",
+    "displayOrder": 1,
+    "isPrimary": true
+}
+
+###
+
+# ###########################################################################
+# VEHICLE-14: Create duplicate VIN (409)
+# ###########################################################################
+POST {{baseUrl}}/vehicles
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "vin": "WBA5M2025X5M00001",
+    "brandId": "44f390a0-35b7-4302-a801-fe41e54ffd05",
+    "modelId": "9b23e0a2-b444-4849-917f-702c09d95778",
+    "year": 2025,
+    "price": 85000,
+    "currency": "USD",
+    "mileage": 0,
+    "color": "Black",
+    "fuelType": "Gasoline",
+    "transmission": "Automatic",
+    "engineSize": 4400,
+    "horsepower": 617,
+    "doors": 4,
+    "seats": 5
+}
+
+###
+
+# ###########################################################################
+# VEHICLE-15: Create without auth (401)
+# ###########################################################################
+POST {{baseUrl}}/vehicles
+Content-Type: application/json
+
+{
+    "vin": "TEST9999999999999",
+    "brandId": "44f390a0-35b7-4302-a801-fe41e54ffd05",
+    "modelId": "9b23e0a2-b444-4849-917f-702c09d95778",
+    "year": 2025,
+    "price": 50000,
+    "currency": "USD",
+    "mileage": 0,
+    "color": "Red",
+    "fuelType": "Gasoline",
+    "transmission": "Automatic",
+    "engineSize": 3000,
+    "horsepower": 300,
+    "doors": 4,
+    "seats": 5
+}
+
+###
+
+# ###########################################################################
+# VEHICLE-16: Get non-existent vehicle (404)
+# ###########################################################################
+GET {{baseUrl}}/vehicles/00000000-0000-0000-0000-000000000000

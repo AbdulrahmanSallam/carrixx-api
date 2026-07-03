@@ -6,8 +6,10 @@ using Carrixx.Application.Authentication.Commands.Register;
 using Carrixx.Application.Authentication.Queries.GetProfile;
 using Carrixx.Application.Common.Interfaces;
 using Carrixx.Contracts.Authentication;
+using Carrixx.Domain.Users;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Carrixx.Api.Controllers;
@@ -15,11 +17,16 @@ namespace Carrixx.Api.Controllers;
 public class AuthController : ApiController
 {
     private readonly IJwtTokenGenerator _jwtTokenGenerator;
+    private readonly UserManager<User> _userManager;
 
-    public AuthController(ISender mediator, IJwtTokenGenerator jwtTokenGenerator)
+    public AuthController(
+        ISender mediator,
+        IJwtTokenGenerator jwtTokenGenerator,
+        UserManager<User> userManager)
         : base(mediator)
     {
         _jwtTokenGenerator = jwtTokenGenerator;
+        _userManager = userManager;
     }
 
     [HttpPost("login")]
@@ -36,6 +43,7 @@ public class AuthController : ApiController
         var (refreshToken, refreshTokenExpiry) = _jwtTokenGenerator.GenerateRefreshTokenWithExpiry();
 
         user.SetRefreshToken(refreshToken, refreshTokenExpiry);
+        await _userManager.UpdateAsync(user);
 
         var response = user.MapToAuthResponse(
             accessToken,
@@ -66,6 +74,7 @@ public class AuthController : ApiController
         var (refreshToken, refreshTokenExpiry) = _jwtTokenGenerator.GenerateRefreshTokenWithExpiry();
 
         user.SetRefreshToken(refreshToken, refreshTokenExpiry);
+        await _userManager.UpdateAsync(user);
 
         var response = user.MapToAuthResponse(
             accessToken,
@@ -90,6 +99,7 @@ public class AuthController : ApiController
         var (newRefreshToken, refreshTokenExpiry) = _jwtTokenGenerator.GenerateRefreshTokenWithExpiry();
 
         user.SetRefreshToken(newRefreshToken, refreshTokenExpiry);
+        await _userManager.UpdateAsync(user);
 
         var response = user.MapToAuthResponse(
             accessToken,

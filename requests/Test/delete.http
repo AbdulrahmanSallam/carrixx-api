@@ -1,0 +1,44 @@
+@baseUrl = https://localhost:7079/api
+
+# ============================================
+# LOGIN FIRST
+# ============================================
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "abdulrahmn@gmail.com",
+    "password": "Admin@123456"
+}
+
+###
+
+# ###########################################################################
+# DELETE-1: Delete vehicle (200)
+# ###########################################################################
+DELETE {{baseUrl}}/vehicles/{{createVehicleBmw.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+
+###
+
+# ###########################################################################
+# DELETE-2: Delete already deleted vehicle (404)
+# ###########################################################################
+DELETE {{baseUrl}}/vehicles/{{createVehicleBmw.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+
+###
+
+# ###########################################################################
+# DELETE-3: Delete without auth (401)
+# ###########################################################################
+DELETE {{baseUrl}}/vehicles/{{createVehicleBmw.response.body.id}}
+
+###
+
+# ###########################################################################
+# DELETE-4: Delete non-existent (404)
+# ###########################################################################
+DELETE {{baseUrl}}/vehicles/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{login.response.body.accessToken}}

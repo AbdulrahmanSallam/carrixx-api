@@ -1,0 +1,101 @@
+@baseUrl = https://localhost:7079/api
+
+# ============================================
+# LOGIN FIRST
+# ============================================
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "abdulrahmn@gmail.com",
+    "password": "Admin@123456"
+}
+
+###
+
+# ###########################################################################
+# INQUIRY-1: Create inquiry (Public - 200)
+# ###########################################################################
+# @name createInquiry
+POST {{baseUrl}}/inquiries
+Content-Type: application/json
+
+{
+    "customerName": "Mike Johnson",
+    "email": "mike@example.com",
+    "phoneNumber": "+1234567890",
+    "message": "I'm interested in buying a car. What models do you have available?"
+}
+
+###
+
+# ###########################################################################
+# INQUIRY-2: Create inquiry for specific vehicle (200)
+# ###########################################################################
+# @name createInquiry2
+POST {{baseUrl}}/inquiries
+Content-Type: application/json
+
+{
+    "vehicleId": "{{createVehicleBmw.response.body.id}}",
+    "customerName": "Sarah Wilson",
+    "email": "sarah@example.com",
+    "phoneNumber": "+9876543210",
+    "message": "Is the BMW X5 still available? I'd like to schedule a test drive."
+}
+
+###
+
+# ###########################################################################
+# INQUIRY-3: Get all inquiries (Admin - 200)
+# ###########################################################################
+GET {{baseUrl}}/inquiries?pageNumber=1&pageSize=10
+Authorization: Bearer {{login.response.body.accessToken}}
+
+###
+
+# ###########################################################################
+# INQUIRY-4: Respond to inquiry (200)
+# ###########################################################################
+POST {{baseUrl}}/inquiries/{{createInquiry.response.body.id}}/respond
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "response": "Thank you for your interest! We have BMW, Toyota, Honda, Tesla, Ford, Hyundai, and Mercedes-Benz available. Would you like to visit our showroom?"
+}
+
+###
+
+# ###########################################################################
+# INQUIRY-5: Get inquiries without auth (401)
+# ###########################################################################
+GET {{baseUrl}}/inquiries
+
+###
+
+# ###########################################################################
+# INQUIRY-6: Respond without auth (401)
+# ###########################################################################
+POST {{baseUrl}}/inquiries/{{createInquiry.response.body.id}}/respond
+Content-Type: application/json
+
+{
+    "response": "Test response"
+}
+
+###
+
+# ###########################################################################
+# INQUIRY-7: Create inquiry with empty message (400)
+# ###########################################################################
+POST {{baseUrl}}/inquiries
+Content-Type: application/json
+
+{
+    "customerName": "Test User",
+    "email": "test@example.com",
+    "phoneNumber": "+1111111111",
+    "message": ""
+}

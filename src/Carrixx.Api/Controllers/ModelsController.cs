@@ -31,7 +31,10 @@ public class ModelsController : ApiController
         var result = await Mediator.Send(command);
 
         return result.Match(
-            model => Ok(model.MapToResponse()),
+            model => CreatedAtAction(
+                nameof(GetByBrand),
+                new { brandId = model.BrandId },
+                model.MapToResponse()),
             errors => Problem(errors));
     }
 }

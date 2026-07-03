@@ -1,0 +1,199 @@
+@baseUrl = https://localhost:7079/api
+
+# ============================================
+# LOGIN FIRST
+# ============================================
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "abdulrahmn@gmail.com",
+    "password": "Admin@123456"
+}
+
+###
+
+# ###########################################################################
+# MODEL-1: Create X5 for BMW (201)
+# ###########################################################################
+# @name createModelX5
+POST {{baseUrl}}/models
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "X5 M",
+    "year": 2025,
+    "brandId": "44f390a0-35b7-4302-a801-fe41e54ffd05",
+    "bodyType": "SUV"
+}
+
+###
+
+# ###########################################################################
+# MODEL-2: Create 5 Series for BMW (201)
+# ###########################################################################
+# @name createModel5Series
+POST {{baseUrl}}/models
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "5 Series",
+    "year": 2025,
+    "brandId": "44f390a0-35b7-4302-a801-fe41e54ffd05",
+    "bodyType": "Sedan"
+}
+
+###
+
+# ###########################################################################
+# MODEL-3: Create RAV4 for Toyota (201)
+# ###########################################################################
+# @name createModelRav4
+POST {{baseUrl}}/models
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "RAV4",
+    "year": 2025,
+    "brandId": "de3840d5-e75d-420a-b265-2602a217d175",
+    "bodyType": "SUV"
+}
+
+###
+
+# ###########################################################################
+# MODEL-4: Create Accord for Honda (201)
+# ###########################################################################
+# @name createModelAccord
+POST {{baseUrl}}/models
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Accord",
+    "year": 2025,
+    "brandId": "e0a4d86a-5340-454e-9170-19bfc2dbf1f6",
+    "bodyType": "Sedan"
+}
+
+###
+
+# ###########################################################################
+# MODEL-5: Create Mustang for Ford (201)
+# ###########################################################################
+# @name createModelMustang
+POST {{baseUrl}}/models
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Mustang",
+    "year": 2025,
+    "brandId": "ebf3cfd7-03c7-4169-87a5-4c8a1a044abf",
+    "bodyType": "Coupe"
+}
+
+###
+
+# ###########################################################################
+# MODEL-6: Get models by BMW (200)
+# ###########################################################################
+GET {{baseUrl}}/models/brand/44f390a0-35b7-4302-a801-fe41e54ffd05
+
+###
+
+# ###########################################################################
+# MODEL-7: Get models by Toyota (200)
+# ###########################################################################
+GET {{baseUrl}}/models/brand/de3840d5-e75d-420a-b265-2602a217d175
+
+###
+
+# ###########################################################################
+# MODEL-8: Get models by Ford (200)
+# ###########################################################################
+GET {{baseUrl}}/models/brand/ebf3cfd7-03c7-4169-87a5-4c8a1a044abf
+
+###
+
+# ###########################################################################
+# MODEL-9: Create without auth (401)
+# ###########################################################################
+POST {{baseUrl}}/models
+Content-Type: application/json
+
+{
+    "name": "Corolla",
+    "year": 2025,
+    "brandId": "de3840d5-e75d-420a-b265-2602a217d175",
+    "bodyType": "Sedan"
+}
+
+###
+
+# ###########################################################################
+# MODEL-10: Create with bad brand (404)
+# ###########################################################################
+POST {{baseUrl}}/models
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Test",
+    "year": 2025,
+    "brandId": "00000000-0000-0000-0000-000000000000",
+    "bodyType": "Sedan"
+}
+
+###
+
+# ###########################################################################
+# MODEL-11: Create with empty name (400)
+# ###########################################################################
+POST {{baseUrl}}/models
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "",
+    "year": 2025,
+    "brandId": "44f390a0-35b7-4302-a801-fe41e54ffd05",
+    "bodyType": "SUV"
+}
+
+###
+
+# ###########################################################################
+# MODEL-12: Create with invalid year (400)
+# ###########################################################################
+POST {{baseUrl}}/models
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Test",
+    "year": 1800,
+    "brandId": "44f390a0-35b7-4302-a801-fe41e54ffd05",
+    "bodyType": "SUV"
+}
+
+###
+
+# ###########################################################################
+# MODEL-13: Create with future year (201)
+# ###########################################################################
+# @name createModelFuture
+POST {{baseUrl}}/models
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Future Model",
+    "year": 2027,
+    "brandId": "816dd6d9-65b7-4355-ba4b-0034cecea290",
+    "bodyType": "SUV"
+}

@@ -13,10 +13,8 @@ var builder = WebApplication.CreateBuilder(args);
     builder.Services.AddControllers();
     builder.Services.AddHttpContextAccessor();
 
-    // Current User Service
     builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
-    // JWT Authentication
     var jwtSettings = builder.Configuration.GetSection("JwtSettings");
     var secretKey = jwtSettings["Secret"]!;
 
@@ -24,9 +22,12 @@ var builder = WebApplication.CreateBuilder(args);
     {
         options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
         options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
     })
     .AddJwtBearer(options =>
     {
+        options.RequireHttpsMetadata = false;
+        options.SaveToken = true;
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
@@ -38,11 +39,35 @@ var builder = WebApplication.CreateBuilder(args);
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey)),
             ClockSkew = TimeSpan.Zero
         };
+        options.Events = new JwtBearerEvents
+        {
+            OnAuthenticationFailed = context =>
+            {
+                Console.WriteLine($"AUTH FAILED: {context.Exception.Message}");
+                return Task.CompletedTask;
+            },
+            OnTokenValidated = context =>
+            {
+                Console.WriteLine("TOKEN VALIDATED SUCCESSFULLY");
+                return Task.CompletedTask;
+            },
+            OnMessageReceived = context =>
+            {
+                Console.WriteLine($"TOKEN RECEIVED: {context.Token?.Substring(0, 20)}...");
+                return Task.CompletedTask;
+            },
+            OnChallenge = context =>
+            {
+                context.HandleResponse();
+                context.Response.StatusCode = 401;
+                context.Response.ContentType = "application/json";
+                return context.Response.WriteAsync("{\"success\":false,\"message\":\"Unauthorized\"}");
+            }
+        };
     });
 
     builder.Services.AddAuthorization();
 
-    // CORS
     builder.Services.AddCors(options =>
     {
         options.AddPolicy("AllowAll", policy =>
@@ -53,7 +78,6 @@ var builder = WebApplication.CreateBuilder(args);
         });
     });
 
-    // Layers
     builder.Services
         .AddApplication()
         .AddInfrastructure(builder.Configuration);
@@ -62,7 +86,8 @@ var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
 {
-    // Global Exception Handler
+    await app.Services.SeedDataAsync();
+
     app.UseMiddleware<GlobalExceptionMiddleware>();
 
     app.UseHttpsRedirection();

@@ -1,3 +1,4 @@
+using Carrixx.Domain.Enums;
 using Carrixx.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -23,6 +24,13 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
             .HasMaxLength(500);
 
         builder.Ignore(u => u.FullName);
+        builder.Ignore(u => u.DomainEvents);
+
+        builder.Property(u => u.Role)
+            .HasConversion(
+                role => role.Name,
+                value => UserRole.FromName(value))
+            .HasMaxLength(50);
 
         builder.HasMany(u => u.Sales)
             .WithOne(s => s.SalesPerson)

@@ -1,4 +1,5 @@
 using Carrixx.Application.Common.Interfaces;
+using Carrixx.Domain.Enums;
 using Carrixx.Domain.Vehicles;
 using Carrixx.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -82,14 +83,15 @@ internal sealed class VehicleRepository : IVehicleRepository
         if (maxYear.HasValue)
             query = query.Where(v => v.Year <= maxYear.Value);
 
-        if (!string.IsNullOrWhiteSpace(fuelType))
-            query = query.Where(v => v.FuelType.Name == fuelType);
+        // Fix: Convert string to SmartEnum before querying
+        if (!string.IsNullOrWhiteSpace(fuelType) && FuelType.TryFromName(fuelType, out var ft))
+            query = query.Where(v => v.FuelType == ft);
 
-        if (!string.IsNullOrWhiteSpace(transmission))
-            query = query.Where(v => v.Transmission.Name == transmission);
+        if (!string.IsNullOrWhiteSpace(transmission) && TransmissionType.TryFromName(transmission, out var tr))
+            query = query.Where(v => v.Transmission == tr);
 
-        if (!string.IsNullOrWhiteSpace(status))
-            query = query.Where(v => v.Status.Name == status);
+        if (!string.IsNullOrWhiteSpace(status) && VehicleStatus.TryFromName(status, out var st))
+            query = query.Where(v => v.Status == st);
 
         query = sortBy?.ToLower() switch
         {
@@ -140,9 +142,15 @@ internal sealed class VehicleRepository : IVehicleRepository
         if (maxPrice.HasValue) query = query.Where(v => v.Price.Amount <= maxPrice.Value);
         if (minYear.HasValue) query = query.Where(v => v.Year >= minYear.Value);
         if (maxYear.HasValue) query = query.Where(v => v.Year <= maxYear.Value);
-        if (!string.IsNullOrWhiteSpace(fuelType)) query = query.Where(v => v.FuelType.Name == fuelType);
-        if (!string.IsNullOrWhiteSpace(transmission)) query = query.Where(v => v.Transmission.Name == transmission);
-        if (!string.IsNullOrWhiteSpace(status)) query = query.Where(v => v.Status.Name == status);
+
+        if (!string.IsNullOrWhiteSpace(fuelType) && FuelType.TryFromName(fuelType, out var ft))
+            query = query.Where(v => v.FuelType == ft);
+
+        if (!string.IsNullOrWhiteSpace(transmission) && TransmissionType.TryFromName(transmission, out var tr))
+            query = query.Where(v => v.Transmission == tr);
+
+        if (!string.IsNullOrWhiteSpace(status) && VehicleStatus.TryFromName(status, out var st))
+            query = query.Where(v => v.Status == st);
 
         return await query.CountAsync(cancellationToken);
     }

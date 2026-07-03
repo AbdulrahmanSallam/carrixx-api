@@ -32,7 +32,10 @@ public class FeaturesController : ApiController
         var result = await Mediator.Send(command);
 
         return result.Match(
-            feature => Ok(feature.MapToResponse()),
+            feature => CreatedAtAction(
+                nameof(GetAll),
+                null,
+                feature.MapToResponse()),
             errors => Problem(errors));
     }
 

@@ -1,0 +1,52 @@
+@baseUrl = https://localhost:7078/api
+@accessToken = {{login.response.body.accessToken}}
+@vehicleId = {{createVehicle.response.body.id}}
+@customerId = {{registerCustomer.response.body.userId}}
+
+### Login First (Admin/Sales)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@example.com",
+    "password": "Admin123!"
+}
+
+### Register a Customer First
+# @name registerCustomer
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "email": "jane@example.com",
+    "password": "Password123!",
+    "confirmPassword": "Password123!"
+}
+
+### Create Sale (Admin/Sales Manager/Sales Person)
+# @name createSale
+POST {{baseUrl}}/sales
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "vehicleId": "{{vehicleId}}",
+    "customerId": "{{customerId}}",
+    "salePrice": 45000,
+    "currency": "USD",
+    "paymentMethod": "Bank Transfer",
+    "notes": "Customer paid in full"
+}
+
+@saleId = {{createSale.response.body.id}}
+
+### Get All Sales (Admin/Sales Manager)
+GET {{baseUrl}}/sales?pageNumber=1&pageSize=10
+Authorization: Bearer {{accessToken}}
+
+### Get Sales Report (Admin/Sales Manager)
+GET {{baseUrl}}/sales/report
+Authorization: Bearer {{accessToken}}

@@ -1,4 +1,5 @@
 using Carrixx.Application.Common.Interfaces;
+using Carrixx.Domain.Enums;
 using Carrixx.Domain.Users;
 using Carrixx.Infrastructure.Authentication;
 using Carrixx.Infrastructure.Brands;
@@ -23,14 +24,12 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        // Database
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(
                 configuration.GetConnectionString("DefaultConnection"),
                 b => b.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName)));
 
-        // Identity
-        services.AddIdentity<User, IdentityRole<Guid>>(options =>
+        services.AddIdentityCore<User>(options =>
         {
             options.Password.RequiredLength = 8;
             options.Password.RequireDigit = true;
@@ -38,12 +37,12 @@ public static class DependencyInjection
             options.Password.RequireUppercase = true;
             options.Password.RequireNonAlphanumeric = true;
             options.User.RequireUniqueEmail = true;
-            options.SignIn.RequireConfirmedEmail = false;
         })
+        .AddRoles<IdentityRole<Guid>>()
         .AddEntityFrameworkStores<ApplicationDbContext>()
-        .AddDefaultTokenProviders();
+        .AddDefaultTokenProviders()
+        .AddSignInManager();
 
-        // Repositories
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IVehicleRepository, VehicleRepository>();
         services.AddScoped<IBrandRepository, BrandRepository>();
@@ -52,13 +51,46 @@ public static class DependencyInjection
         services.AddScoped<ISaleRepository, SaleRepository>();
         services.AddScoped<IInquiryRepository, InquiryRepository>();
 
-        // Unit of Work
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-        // JWT
         services.Configure<JwtSettings>(configuration.GetSection("JwtSettings"));
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 
         return services;
+    }
+
+    public static async Task SeedDataAsync(this IServiceProvider serviceProvider)
+    {
+        using var scope = serviceProvider.CreateScope();
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+
+        var roles = new[] { "Admin", "Sales Manager", "Sales Person", "Inventory Manager", "Customer", "Finance Manager" };
+        foreach (var role in roles)
+        {
+            if (!await roleManager.RoleExistsAsync(role))
+            {
+                await roleManager.CreateAsync(new IdentityRole<Guid>(role));
+            }
+        }
+
+        var adminEmail = "abdulrahmn@gmail.com";
+        var adminUser = await userManager.FindByEmailAsync(adminEmail);
+
+        if (adminUser is null)
+        {
+            var userResult = User.Create("Abdulrahman", "Admin", adminEmail, UserRole.Admin);
+
+            if (userResult.IsError)
+                throw new Exception($"Failed to create admin user: {string.Join(", ", userResult.Errors.Select(e => e.Description))}");
+
+            var user = userResult.Value;
+            var result = await userManager.CreateAsync(user, "Admin@123456");
+
+            if (!result.Succeeded)
+                throw new Exception($"Failed to create admin user: {string.Join(", ", result.Errors.Select(e => e.Description))}");
+
+            await userManager.AddToRoleAsync(user, "Admin");
+        }
     }
 }

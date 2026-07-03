@@ -1,3 +1,4 @@
+using Carrixx.Domain.Enums;
 using Carrixx.Domain.Vehicles;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -37,15 +38,21 @@ internal sealed class VehicleConfiguration : IEntityTypeConfiguration<Vehicle>
         });
 
         builder.Property(v => v.FuelType)
-            .HasConversion<string>()
+            .HasConversion(
+                fuelType => fuelType.Name,
+                value => FuelType.FromName(value))
             .HasMaxLength(50);
 
         builder.Property(v => v.Transmission)
-            .HasConversion<string>()
+            .HasConversion(
+                transmission => transmission.Name,
+                value => TransmissionType.FromName(value))
             .HasMaxLength(50);
 
         builder.Property(v => v.Status)
-            .HasConversion<string>()
+            .HasConversion(
+                status => status.Name,
+                value => VehicleStatus.FromName(value))
             .HasMaxLength(50);
 
         builder.HasOne(v => v.Brand)

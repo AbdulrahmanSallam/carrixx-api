@@ -1,0 +1,100 @@
+@baseUrl = https://localhost:7078/api
+@accessToken = {{login.response.body.accessToken}}
+@brandId = {{createBrand.response.body.id}}
+@modelId = {{createModel.response.body.id}}
+@featureId = {{createFeature.response.body.id}}
+
+### Login First (Admin)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@example.com",
+    "password": "Admin123!"
+}
+
+### Get All Vehicles
+GET {{baseUrl}}/vehicles?pageNumber=1&pageSize=10
+
+### Search Vehicles
+GET {{baseUrl}}/vehicles/search?minPrice=20000&maxPrice=50000&brandId={{brandId}}&fuelType=Gasoline&sortBy=price&sortDescending=false&pageNumber=1&pageSize=10
+
+### Search Vehicles - Full Example
+GET {{baseUrl}}/vehicles/search?searchTerm=BMW&minYear=2023&maxYear=2024&minPrice=30000&maxPrice=60000&transmission=Automatic&pageNumber=1&pageSize=10
+
+### Create Vehicle (Admin/Inventory Manager)
+# @name createVehicle
+POST {{baseUrl}}/vehicles
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "vin": "WBA3A5C59DF123456",
+    "brandId": "{{brandId}}",
+    "modelId": "{{modelId}}",
+    "year": 2024,
+    "price": 45000,
+    "currency": "USD",
+    "mileage": 0,
+    "color": "Black",
+    "fuelType": "Gasoline",
+    "transmission": "Automatic",
+    "engineSize": 3000,
+    "horsepower": 335,
+    "doors": 4,
+    "seats": 5,
+    "description": "Brand new BMW X5 2024",
+    "featureIds": ["{{featureId}}"]
+}
+
+@vehicleId = {{createVehicle.response.body.id}}
+
+### Get Vehicle By Id
+GET {{baseUrl}}/vehicles/{{vehicleId}}
+
+### Update Vehicle (Admin/Inventory Manager)
+PUT {{baseUrl}}/vehicles/{{vehicleId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "price": 44000,
+    "currency": "USD",
+    "mileage": 100,
+    "color": "Sapphire Black",
+    "description": "Updated BMW X5 2024 - Demo vehicle"
+}
+
+### Update Vehicle Status (Admin/Inventory Manager/Sales Manager)
+PATCH {{baseUrl}}/vehicles/{{vehicleId}}/status
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "status": "Reserved"
+}
+
+### Toggle Featured (Admin/Sales Manager)
+PATCH {{baseUrl}}/vehicles/{{vehicleId}}/featured
+Authorization: Bearer {{accessToken}}
+
+### Add Vehicle Image (Admin/Inventory Manager)
+POST {{baseUrl}}/vehicles/{{vehicleId}}/images
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "imageUrl": "https://example.com/bmw-x5-front.jpg",
+    "caption": "Front view",
+    "displayOrder": 1,
+    "isPrimary": true
+}
+
+### Set Primary Image (Admin/Inventory Manager)
+PATCH {{baseUrl}}/vehicles/{{vehicleId}}/images/{{imageId}}/primary
+Authorization: Bearer {{accessToken}}
+
+### Delete Vehicle (Admin Only)
+DELETE {{baseUrl}}/vehicles/{{vehicleId}}
+Authorization: Bearer {{accessToken}}

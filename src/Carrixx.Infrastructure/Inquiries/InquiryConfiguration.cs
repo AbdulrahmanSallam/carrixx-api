@@ -34,7 +34,9 @@ internal sealed class InquiryConfiguration : IEntityTypeConfiguration<Inquiry>
             .IsRequired();
 
         builder.Property(i => i.Status)
-            .HasConversion<string>()
+            .HasConversion(
+                status => status.Name,
+                value => InquiryStatus.FromName(value))
             .HasMaxLength(50);
 
         builder.Property(i => i.Response)

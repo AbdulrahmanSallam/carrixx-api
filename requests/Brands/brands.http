@@ -1,0 +1,49 @@
+@baseUrl = https://localhost:7078/api
+@accessToken = {{login.response.body.accessToken}}
+
+### Login First (Admin)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@example.com",
+    "password": "Admin123!"
+}
+
+### Get All Brands
+GET {{baseUrl}}/brands
+
+### Get Brand By Id
+GET {{baseUrl}}/brands/{{brandId}}
+
+### Create Brand (Admin Only)
+# @name createBrand
+POST {{baseUrl}}/brands
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "name": "BMW",
+    "logoUrl": "https://example.com/bmw-logo.png",
+    "countryOfOrigin": "Germany",
+    "description": "Bayerische Motoren Werke AG"
+}
+
+@brandId = {{createBrand.response.body.id}}
+
+### Update Brand (Admin/Inventory Manager)
+PUT {{baseUrl}}/brands/{{brandId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "name": "BMW Updated",
+    "logoUrl": "https://example.com/bmw-logo-new.png",
+    "countryOfOrigin": "Germany",
+    "description": "Updated description"
+}
+
+### Toggle Brand Status (Admin Only)
+PATCH {{baseUrl}}/brands/{{brandId}}/toggle-status
+Authorization: Bearer {{accessToken}}

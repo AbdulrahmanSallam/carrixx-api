@@ -1,0 +1,115 @@
+@baseUrl = https://localhost:7079/api
+
+# ============================================
+# LOGIN FIRST
+# ============================================
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "abdulrahmn@gmail.com",
+    "password": "Admin@123456"
+}
+
+###
+
+# ###########################################################################
+# SALE-1: Register a customer (200)
+# ###########################################################################
+# @name registerCustomer
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "firstName": "John",
+    "lastName": "Buyer",
+    "email": "john.buyer@example.com",
+    "password": "Password123!",
+    "confirmPassword": "Password123!"
+}
+
+###
+
+# ###########################################################################
+# SALE-2: Create sale for BMW (200)
+# ###########################################################################
+# @name createSale
+POST {{baseUrl}}/sales
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "vehicleId": "{{createVehicleBmw.response.body.id}}",
+    "customerId": "{{registerCustomer.response.body.userId}}",
+    "salePrice": 63000,
+    "currency": "USD",
+    "paymentMethod": "Bank Transfer",
+    "notes": "Full payment received"
+}
+
+###
+
+# ###########################################################################
+# SALE-3: Try selling same vehicle again (409)
+# ###########################################################################
+POST {{baseUrl}}/sales
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "vehicleId": "{{createVehicleBmw.response.body.id}}",
+    "customerId": "{{registerCustomer.response.body.userId}}",
+    "salePrice": 63000,
+    "currency": "USD",
+    "paymentMethod": "Cash"
+}
+
+###
+
+# ###########################################################################
+# SALE-4: Get all sales (200)
+# ###########################################################################
+GET {{baseUrl}}/sales?pageNumber=1&pageSize=10
+Authorization: Bearer {{login.response.body.accessToken}}
+
+###
+
+# ###########################################################################
+# SALE-5: Get sales report (200)
+# ###########################################################################
+GET {{baseUrl}}/sales/report
+Authorization: Bearer {{login.response.body.accessToken}}
+
+###
+
+# ###########################################################################
+# SALE-6: Create sale without auth (401)
+# ###########################################################################
+POST {{baseUrl}}/sales
+Content-Type: application/json
+
+{
+    "vehicleId": "{{createVehicleBmw.response.body.id}}",
+    "customerId": "{{registerCustomer.response.body.userId}}",
+    "salePrice": 50000,
+    "currency": "USD",
+    "paymentMethod": "Cash"
+}
+
+###
+
+# ###########################################################################
+# SALE-7: Create sale with non-existent vehicle (404)
+# ###########################################################################
+POST {{baseUrl}}/sales
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "vehicleId": "00000000-0000-0000-0000-000000000000",
+    "customerId": "{{registerCustomer.response.body.userId}}",
+    "salePrice": 50000,
+    "currency": "USD",
+    "paymentMethod": "Cash"
+}

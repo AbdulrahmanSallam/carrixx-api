@@ -1,0 +1,109 @@
+@baseUrl = https://localhost:7079/api
+@adminToken = {{loginAdmin.response.body.accessToken}}
+@brandId = {{createBrand.response.body.id}}
+@modelId = {{createModel.response.body.id}}
+@featureId = {{createFeature.response.body.id}}
+
+
+### Step 1: Register Admin
+# @name registerAdmin
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "firstName": "Admin",
+    "lastName": "User",
+    "email": "adminnn@example.com",
+    "password": "Admin123!",
+    "confirmPassword": "Admin123!"
+}
+
+### Step 2: Login as Admin
+# @name loginAdmin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@example.com",
+    "password": "Admin123!"
+}
+
+### Step 3: Create Brand
+# @name createBrand
+POST {{baseUrl}}/brands
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+    "name": "BMW",
+    "logoUrl": "https://example.com/bmw-logo.png",
+    "countryOfOrigin": "Germany",
+    "description": "Bayerische Motoren Werke AG"
+}
+
+
+### Step 4: Create Model
+# @name createModel
+POST {{baseUrl}}/models
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+    "name": "X5",
+    "year": 2024,
+    "brandId": "{{brandId}}",
+    "bodyType": "SUV"
+}
+
+
+### Step 5: Create Feature
+# @name createFeature
+POST {{baseUrl}}/features
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+    "name": "Sunroof",
+    "description": "Panoramic sunroof",
+    "category": "Comfort"
+}
+
+### Step 6: Create Vehicle
+# @name createVehicle
+POST {{baseUrl}}/vehicles
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+    "vin": "WBA3A5C59DF123456",
+    "brandId": "{{brandId}}",
+    "modelId": "{{modelId}}",
+    "year": 2024,
+    "price": 45000,
+    "currency": "USD",
+    "mileage": 0,
+    "color": "Black",
+    "fuelType": "Gasoline",
+    "transmission": "Automatic",
+    "engineSize": 3000,
+    "horsepower": 335,
+    "doors": 4,
+    "seats": 5,
+    "description": "Brand new BMW X5 2024",
+    "featureIds": ["{{featureId}}"]
+}
+
+### Step 7: Register Customer
+# @name registerCustomer
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "email": "jane@example.com",
+    "password": "Password123!",
+    "confirmPassword": "Password123!"
+}
+
+### Setup Complete! You can now use other .http files.

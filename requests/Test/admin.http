@@ -1,0 +1,50 @@
+@baseUrl = https://localhost:7079/api
+
+# ============================================
+# LOGIN FIRST (Admin)
+# ============================================
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "abdulrahmn@gmail.com",
+    "password": "Admin@123456"
+}
+
+###
+
+# ###########################################################################
+# ADMIN-1: Get dashboard (200)
+# ###########################################################################
+GET {{baseUrl}}/admin/dashboard
+Authorization: Bearer {{login.response.body.accessToken}}
+
+###
+
+# ###########################################################################
+# ADMIN-2: Get dashboard without auth (401)
+# ###########################################################################
+GET {{baseUrl}}/admin/dashboard
+
+###
+
+# ###########################################################################
+# ADMIN-3: Login as customer
+# ###########################################################################
+# @name loginCustomer
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "john.buyer@example.com",
+    "password": "Password123!"
+}
+
+###
+
+# ###########################################################################
+# ADMIN-4: Get dashboard as customer (403 Forbidden)
+# ###########################################################################
+GET {{baseUrl}}/admin/dashboard
+Authorization: Bearer {{loginCustomer.response.body.accessToken}}

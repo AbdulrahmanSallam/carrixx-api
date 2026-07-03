@@ -1,0 +1,183 @@
+@baseUrl = https://localhost:7079/api
+
+# ============================================
+# LOGIN FIRST
+# ============================================
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "abdulrahmn@gmail.com",
+    "password": "Admin@123456"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-1: Create Safety feature - ABS (201)
+# ###########################################################################
+# @name createFeatureAbs
+POST {{baseUrl}}/features
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "ABS Brakes",
+    "description": "Anti-lock Braking System",
+    "category": "Safety"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-2: Create Comfort feature - Sunroof (201)
+# ###########################################################################
+# @name createFeatureSunroof
+POST {{baseUrl}}/features
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Panoramic Sunroof",
+    "description": "Panoramic sunroof with electric tilt",
+    "category": "Comfort"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-3: Create Technology feature - GPS (201)
+# ###########################################################################
+# @name createFeatureGps
+POST {{baseUrl}}/features
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "GPS Navigation",
+    "description": "Satellite navigation with 12-inch display",
+    "category": "Technology"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-4: Create Interior feature - Leather (201)
+# ###########################################################################
+# @name createFeatureLeather
+POST {{baseUrl}}/features
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Leather Interior",
+    "description": "Premium leather upholstery with heated seats",
+    "category": "Interior"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-5: Create Exterior feature - LED Lights (201)
+# ###########################################################################
+# @name createFeatureLed
+POST {{baseUrl}}/features
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "LED Headlights",
+    "description": "Adaptive LED headlights with auto high beam",
+    "category": "Exterior"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-6: Get all features (200)
+# ###########################################################################
+GET {{baseUrl}}/features
+
+###
+
+# ###########################################################################
+# FEATURE-7: Create duplicate feature (409)
+# ###########################################################################
+POST {{baseUrl}}/features
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "ABS Brakes",
+    "category": "Safety"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-8: Create feature without auth (401)
+# ###########################################################################
+POST {{baseUrl}}/features
+Content-Type: application/json
+
+{
+    "name": "Test Feature",
+    "category": "Test"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-9: Update feature (200)
+# ###########################################################################
+PUT {{baseUrl}}/features/{{createFeatureSunroof.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Premium Sunroof",
+    "description": "Updated - Premium panoramic sunroof with auto-tilt",
+    "category": "Comfort"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-10: Update feature without auth (401)
+# ###########################################################################
+PUT {{baseUrl}}/features/{{createFeatureSunroof.response.body.id}}
+Content-Type: application/json
+
+{
+    "name": "Test",
+    "category": "Test"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-11: Update non-existent feature (404)
+# ###########################################################################
+PUT {{baseUrl}}/features/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Test",
+    "category": "Test"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-12: Create feature with empty name (400)
+# ###########################################################################
+POST {{baseUrl}}/features
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "",
+    "category": "Safety"
+}

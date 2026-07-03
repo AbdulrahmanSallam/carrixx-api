@@ -1,0 +1,41 @@
+@baseUrl = https://localhost:7078/api
+@accessToken = {{login.response.body.accessToken}}
+@vehicleId = {{createVehicle.response.body.id}}
+
+### Login First (Admin/Sales)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@example.com",
+    "password": "Admin123!"
+}
+
+### Create Inquiry (Public)
+# @name createInquiry
+POST {{baseUrl}}/inquiries
+Content-Type: application/json
+
+{
+    "vehicleId": "{{vehicleId}}",
+    "customerName": "Mike Johnson",
+    "email": "mike@example.com",
+    "phoneNumber": "+1234567890",
+    "message": "I'm interested in this vehicle. Is it still available? Can I schedule a test drive?"
+}
+
+@inquiryId = {{createInquiry.response.body.id}}
+
+### Get All Inquiries (Admin/Sales Manager/Sales Person)
+GET {{baseUrl}}/inquiries?pageNumber=1&pageSize=10
+Authorization: Bearer {{accessToken}}
+
+### Respond to Inquiry (Admin/Sales Manager/Sales Person)
+POST {{baseUrl}}/inquiries/{{inquiryId}}/respond
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "response": "Thank you for your interest! The vehicle is still available. You can schedule a test drive on our website or call us at 555-0123."
+}

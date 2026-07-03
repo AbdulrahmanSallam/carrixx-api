@@ -1,0 +1,16 @@
+@baseUrl = https://localhost:7078/api
+@accessToken = {{login.response.body.accessToken}}
+
+### Login First (Admin/Sales Manager)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@example.com",
+    "password": "Admin123!"
+}
+
+### Get Dashboard (Admin/Sales Manager)
+GET {{baseUrl}}/admin/dashboard
+Authorization: Bearer {{accessToken}}

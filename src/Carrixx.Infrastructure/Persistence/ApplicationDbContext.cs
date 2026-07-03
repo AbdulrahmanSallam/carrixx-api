@@ -40,6 +40,9 @@ internal sealed class ApplicationDbContext : IdentityDbContext<User, IdentityRol
     {
         base.OnModelCreating(builder);
         builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+
+        builder.Ignore<DomainEvent>();
+        builder.Ignore<IDomainEvent>();
     }
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

@@ -1,0 +1,151 @@
+@baseUrl = https://localhost:7079/api
+
+# ============================================
+# LOGIN FIRST
+# ============================================
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "abdulrahmn@gmail.com",
+    "password": "Admin@123456"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-1: Create Blind Spot Monitor (201)
+# ###########################################################################
+# @name createFeatureBlindSpot
+POST {{baseUrl}}/features
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Blind Spot Monitor",
+    "description": "Detects vehicles in blind spots",
+    "category": "Safety"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-2: Create Heated Steering Wheel (201)
+# ###########################################################################
+# @name createFeatureHeatedWheel
+POST {{baseUrl}}/features
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Heated Steering Wheel",
+    "description": "Heated steering wheel with memory function",
+    "category": "Comfort"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-3: Create Wireless Charger (201)
+# ###########################################################################
+# @name createFeatureCharger
+POST {{baseUrl}}/features
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Wireless Charger",
+    "description": "Qi wireless charging pad",
+    "category": "Technology"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-4: Get all features (200)
+# ###########################################################################
+GET {{baseUrl}}/features
+
+###
+
+# ###########################################################################
+# FEATURE-5: Create duplicate (409)
+# ###########################################################################
+POST {{baseUrl}}/features
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Blind Spot Monitor",
+    "category": "Safety"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-6: Create without auth (401)
+# ###########################################################################
+POST {{baseUrl}}/features
+Content-Type: application/json
+
+{
+    "name": "Test Feature",
+    "category": "Test"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-7: Update Blind Spot Monitor (200)
+# ###########################################################################
+PUT {{baseUrl}}/features/{{createFeatureBlindSpot.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Advanced Blind Spot Monitor",
+    "description": "Updated - Advanced blind spot detection with rear cross-traffic alert",
+    "category": "Safety"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-8: Update without auth (401)
+# ###########################################################################
+PUT {{baseUrl}}/features/{{createFeatureBlindSpot.response.body.id}}
+Content-Type: application/json
+
+{
+    "name": "Test",
+    "category": "Test"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-9: Update non-existent (404)
+# ###########################################################################
+PUT {{baseUrl}}/features/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "Test",
+    "category": "Test"
+}
+
+###
+
+# ###########################################################################
+# FEATURE-10: Create with empty name (400)
+# ###########################################################################
+POST {{baseUrl}}/features
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+    "name": "",
+    "category": "Safety"
+}
