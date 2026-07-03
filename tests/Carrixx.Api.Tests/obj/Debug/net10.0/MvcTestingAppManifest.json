@@ -1,0 +1,7 @@
+{
+  "Carrixx.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\Me\\Projects\\Fullstack\\Carrixx\\src\\Carrixx.Api",
+  "Carrixx.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\Me\\Projects\\Fullstack\\Carrixx\\src\\Carrixx.Application",
+  "Carrixx.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\Me\\Projects\\Fullstack\\Carrixx\\src\\Carrixx.Contracts",
+  "Carrixx.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\Me\\Projects\\Fullstack\\Carrixx\\src\\Carrixx.Domain",
+  "Carrixx.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\Me\\Projects\\Fullstack\\Carrixx\\src\\Carrixx.Infrastructure"
+}

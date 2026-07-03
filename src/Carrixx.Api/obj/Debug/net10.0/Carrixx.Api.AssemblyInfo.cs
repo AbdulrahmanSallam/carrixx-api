@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Carrixx.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8251d74f6a9667d4c83409fec5364bf62ba6ba30")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1777661517ebcaa4cc3f6876035a1ff8984f5240")]
 [assembly: System.Reflection.AssemblyProductAttribute("Carrixx.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Carrixx.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
